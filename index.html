@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Conversor de Moedas </title>
+</head>
+<body>
+    
+        <div class = "logo-cambio">
+            <img src="./assets/img/logo Cambio.png" alt="logo-Cambio">
+   
+
+        </div>
+        <main> 
+            <label id="converter-de">
+                    Converter <b>De</b>:
+                     <select class = "moeda-inicial">
+                        <option value="BRL">Real</option>
+                        <option value="USD">Dollar</option>
+                        <option value="EUR">Euro</option>
+                        <option value="GBP">Libra</option>
+                    
+                </select>
+
+            </label>
+
+            <label>
+                    Converter <b>Para</b>:
+                     <select class ="moeda-escolhida">
+                        <option value="BRL">Real</option>
+                        <option value="USD">Dollar</option>
+                        <option value="EUR">Euro</option>
+                        <option value="GBP">Libra</option>
+                    
+                </select>
+
+            </label>
+          
+            <label>
+                    <b>Valor: </b>
+                   <input id="valor-digitado" type="text" placeholder="Digite o valor a ser convertido">
+            </label>
+             
+            <button class="convert-button">Converter</button>
+            <section>
+                <div class="caixa-de-moedas">
+                       <img id = "moeda-atual" src="./assets/img/Real.png" alt="moeda-a-Converter" >
+                       <p class="valor-moeda-atual">Real</p>
+                       <p class="moeda-para-converter">$ 0,00</p>
+
+                </div>
+
+                <img class="seta-img" src="./assets/img/Vector.png" alt="sentido-Conversao">
+                
+                <div class="caixa-de-moedas">
+                      <img class = "moeda-nova" src="./assets/img/Real.png" alt="moeda-convertida" >
+                      <p class="valor-moeda-convertida">Real</p>
+                      <p class = "moeda-convertida">$ 0,00</p>
+
+                </div>
+                
+                  
+            
+            </section>
+        </div>
+    
+        </main>
+</body>
+<script src="./script.js">
+
+</script>
+
+</html>

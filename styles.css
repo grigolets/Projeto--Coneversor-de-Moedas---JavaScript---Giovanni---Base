@@ -1,0 +1,122 @@
+*{
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+
+}
+
+
+body{
+
+    background-color: #8A51FC;
+}
+
+.logo-cambio{
+    width: 300px;
+    /* Parte do comando que centraliza a Imagem */
+    display: block;
+    margin: 20px auto;
+    
+}
+
+
+main{
+  width:375px;
+  border-radius: 20px;
+  background-color: #F4F4F4;
+  margin: 0 auto 40px;
+  padding: 44px 24px 23px;
+
+}
+
+label{
+
+    color: #777777;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+select{
+
+    background: #FFFFFF;
+    border: 1px solid #BBBBBB;
+    border-radius: 4px;
+    height: 48px;
+    width: 100%;
+    margin-bottom: 24px;
+    padding-left: 18px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #555555;
+}
+
+select,input{
+     background: #FFFFFF;
+    border: 1px solid #BBBBBB;
+    border-radius: 4px;
+    height: 48px;
+    width: 100%;
+    margin-bottom: 24px;
+    padding-left: 18px;
+     font-weight: 700;
+    font-size: 16px;
+    color: #555555;
+    cursor: pointer;
+}
+
+button{
+    height: 48px;
+    width: 100%;
+    border-radius: 5px;
+    background: #772FD3;
+    border: none;
+    color:#FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+
+
+}
+
+button:hover{
+    opacity: 70%;
+}
+
+button:active{
+    opacity: 50%;
+}
+
+section{
+
+    border: 1px solid #772fd3;
+    border-radius: 20px;
+    margin-top: 36px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.seta-img{
+    margin: 15px 0;
+}
+
+.caixa-de-moedas{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.valor-moeda-atual , .valor-moeda-convertida{
+  color:#777777;
+  font-size: 14px;
+}
+
+.moeda-para-converter, .moeda-convertida{
+    color:#555555;
+    font-weight: 700;
+    font-size: 20px;    
+}
