@@ -35,7 +35,7 @@ function convertValues(){
          /* innerHTML serve para alterar o valores nos locais desejados conforme o valor digitado e o calculo.
          o new Intl.NumberFormat, Deixa a formatação de moeda correta.*/
        
-         moedaConvertida.innerHTML = new Intl.NumberFormat("pt-BR",{
+        moedaConvertida.innerHTML = new Intl.NumberFormat("pt-BR",{
         style:"currency",
         currency: "BRL"
         
@@ -113,25 +113,25 @@ function mudancaMoedaAtual(){
 
     if(moedaAtualSelecionada.value == "BRL"){
         textoMoedaAtual.innerHTML = "Real";
-        logoMoedaAtual.src = "./assets/img/Real.png"
+        logoMoedaAtual.src = "./assets/img/notaReal.png"
 
     }
 
     if(moedaAtualSelecionada.value == "USD"){
          textoMoedaAtual .innerHTML = "Dolár Americano";
-         logoMoedaAtual.src = "./assets/img/Dollar.png"
+         logoMoedaAtual.src = "./assets/img/notaDollar.png"
         
     }
 
     if(moedaAtualSelecionada.value == "EUR"){
          textoMoedaAtual .innerHTML = "Euro"; 
-         logoMoedaAtual.src = "./assets/img/Euro.png"  
+         logoMoedaAtual.src = "./assets/img/notaEuro.png"  
     }
 
     if(moedaAtualSelecionada.value == "GBP"){
         textoMoedaAtual .innerHTML = "Libra";
-        logoMoedaAtual.src = "./assets/img/libra.png"
-        logoMoedaAtual.style.width = "44px" ;
+        logoMoedaAtual.src = "./assets/img/notaLibra.png"
+        
     }
     
     convertValues()
@@ -144,25 +144,25 @@ function mudancaMoedaConvertida(){
 
     if(moedaSelecionada.value == "BRL"){
         textoMoedaConvertida.innerHTML = "Real";
-        logoMoedaConvertida.src = "./assets/img/Real.png"
+        logoMoedaConvertida.src = "./assets/img/notaReal.png"
 
     }
 
     if(moedaSelecionada.value == "USD"){
          textoMoedaConvertida.innerHTML = "Dolár Americano";
-         logoMoedaConvertida.src = "./assets/img/Dollar.png"
+         logoMoedaConvertida.src = "./assets/img/notaDollar.png"
         
     }
 
     if(moedaSelecionada.value == "EUR"){
          textoMoedaConvertida.innerHTML = "Euro"; 
-         logoMoedaConvertida.src = "./assets/img/Euro.png"  
+         logoMoedaConvertida.src = "./assets/img/notaEuro.png"  
     }
 
     if(moedaSelecionada.value == "GBP"){
          textoMoedaConvertida.innerHTML = "Libra";
-         logoMoedaConvertida.src = "./assets/img/libra.png"
-        logoMoedaConvertida.style.width = "44px" ;
+         logoMoedaConvertida.src = "./assets/img/notaLibra.png"
+       
     }
     
     convertValues()

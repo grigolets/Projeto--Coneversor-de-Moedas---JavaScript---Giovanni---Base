@@ -10,7 +10,7 @@
 
 body{
 
-    background-color: #8A51FC;
+    background-color: #6644A2;
 }
 
 .logo-cambio{
@@ -66,6 +66,10 @@ select,input{
     cursor: pointer;
 }
 
+input::placeholder{
+    opacity: 0.5;
+}
+
 button{
     height: 48px;
     width: 100%;
@@ -96,6 +100,16 @@ section{
     display: flex;
     flex-direction: column;
     align-items: center;
+    background-color: #E6EEF5;
+
+}
+
+.moeda-atual{
+    width: 80px;
+}
+
+.moeda-nova{
+    width: 80px;
 
 }
 
