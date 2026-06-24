@@ -5,8 +5,62 @@ const moedaAtualSelecionada = document.querySelector(".moeda-inicial")
 
 const textoMoedaAtual = document.querySelector(".valor-moeda-atual")
 
+// começa com o taxas Zerado. Só preenche depois da API
+let taxas = {};
+let taxasCarregadas = false; // flag pra controlar
+
+// 2. Função que busca as taxas - agora com base BRL direto
+async function carregarTaxas() {
+    try {
+        convertButton.disabled = true;
+        convertButton.innerText = "Carregando taxas...";
+
+        // Essa API já retorna com base BRL, fica mais fácil
+        const resposta = await fetch("https://open.er-api.com/v6/latest/BRL");
+        const dados = await resposta.json();
+
+        // Inverte as taxas porque queremos "quanto vale 1 USD em BRL"
+        taxas = {
+            BRL: 1,
+            USD: 1 / dados.rates.USD,
+            EUR: 1 / dados.rates.EUR,
+            GBP: 1 / dados.rates.GBP
+        };
+
+        taxasCarregadas = true;
+        console.log("Taxas carregadas:", taxas);
+        if (dados.result === "success") {
+        // usa as taxas
+        } else {
+            throw new Error("API falhou");
+        }
+
+        // Só agora libera o botão e faz a primeira conversão
+        convertValues();
+    }
+
+    catch (erro) {
+        console.error("Erro detalhado da API:", erro);
+        alert("Não deu pra carregar as taxas. Erro: " + erro.message);
+    
+        // Fallback: usa taxas fixas se a API falhar
+        taxas = { BRL: 1, USD: 5.14, EUR: 5.88, GBP: 6.81 };
+        taxasCarregadas = true;
+    convertValues();
+}
+     finally {
+        convertButton.disabled = false;
+        convertButton.innerText = "Converter";
+    }
+}
+
 
 function convertValues(){
+    // se as taxas nao forem carregadas, nem tenta converter
+      if (!taxasCarregadas) {
+        console.log("Aguarde, taxas ainda não carregaram");
+        return;
+    }
     /* inputValues - Pega o valor digitado. e o valor digitado for 10.5, o parse float completa com zero -> "10.50" .
        MoedaAtual - pega o espaço que aparece o valor digitado na area de moeda para converter.
        moedaConvertida - pega o valor da conta executada no convertedValue e poe na area da moeda convertida.*/
@@ -18,15 +72,6 @@ function convertValues(){
     const moedaOrigem = moedaAtualSelecionada.value;
     const moedaDestino = moedaSelecionada.value;
 
-
-    /* criei uma variavel para cada moeda e coloquei valores em relação ao Real.
-       O Real é a moeda base para o meu código*/
-    const taxas ={ 
-        BRL: 1,
-        USD : 5.14,
-        EUR : 5.88,
-        GBP : 6.81,
-    }
     /* Converte o valor digitado em BRL e depois corrige para moeda convertida*/
     const valorEmBrl = inputValues *  taxas[moedaOrigem]
     const convertedValue = valorEmBrl / taxas[moedaDestino];
@@ -184,3 +229,5 @@ inputValor.addEventListener("keydown", function(event) {
         convertValues();
     }
 });
+
+document.addEventListener("DOMContentLoaded", carregarTaxas);
